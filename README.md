@@ -11,7 +11,7 @@ A simplified computer system simulator demonstrating core OOP concepts. The syst
 - **Storage:** Simulates data storage with capacity checks.
 
 ## UML Class Diagram
-![Phase 1 UML](UML_Diagram.png)
+![Phase 1 UML](UMLDiagram.png)
 
 ## Key Features
 - Create a computer with custom CPU, RAM, and Storage.
@@ -36,8 +36,8 @@ java -cp src project.Project
 ```
 
 ## Team
-| Name | Student ID |
+| Hala alsalameen | 231040 |
 |------|------------|
-| [Your Name] | [Your ID] |
+| Sadeen hmedat| 241213 |
 
 **Course:** Object-Oriented Programming | **University:** PPU | **Phase:** 1
