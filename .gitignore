@@ -1,0 +1,8 @@
+﻿nbproject/
+build/
+dist/
+test/
+*.class
+*.jar
+manifest.mf
+Thumbs.db
