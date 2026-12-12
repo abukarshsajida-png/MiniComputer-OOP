@@ -35,7 +35,7 @@ In this phase, the system was extended to support different hardware implementat
 4. **Hardware Upgrades:** Added the ability to upgrade CPU, RAM, and Storage, with strict validation (upgrades are only allowed when the computer is powered off).
 
 ###  OOP Design Explanation (Phase 2)
-
+![Phase 2 UML](UMLIDiagram.png)
 #### 1. Inheritance and Abstract Classes
 - **Implementation:** The `Storage` class was converted into an `abstract class` containing common attributes (deviceName, totalCapacity) and abstract methods (`readData`, `writeData`). 
 - **Benefit:** The `HDD` and `SSD` classes inherit from `Storage` and provide their own specific implementations for reading and writing (e.g., printing different simulated speeds). This enforces a common design while allowing specialized behavior.
