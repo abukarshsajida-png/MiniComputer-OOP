@@ -14,6 +14,7 @@ public class RAM {
     private int usedMemory;
     private int availableMemory;
 
+    
     public RAM(int totalCapacity, int usedMemory, int availableMemory) {
         if (totalCapacity <= 0) {
             this.totalCapacity = 64;
@@ -90,3 +91,4 @@ public class RAM {
     }
 
 }
+
