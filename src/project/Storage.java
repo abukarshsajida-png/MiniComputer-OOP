@@ -8,34 +8,38 @@ package project;
  *
  * @author admin
  */
-public class Storage {
-
-    private String deviceName;
+public class RAM {
 
     private int totalCapacity;
-    private int usedCapacity;
-    private int availableCapacity;
+    private int usedMemory;
+    private int availableMemory;
 
-    public Storage(String deviceName,  int totalCapacity) {
-        this.deviceName = deviceName;
-        this.totalCapacity = totalCapacity;
-        this.usedCapacity = 0;
+    
+    public RAM(int totalCapacity, int usedMemory, int availableMemory) {
+        if (totalCapacity <= 0) {
+            this.totalCapacity = 64;
+        } else {
+            this.totalCapacity = totalCapacity;
+        }
+        this.usedMemory = 0;
+        this.availableMemory = totalCapacity;
     }
 
-    public int getAvailableCapacity() {
-        return totalCapacity - usedCapacity;
+    public int getAvailableMemory() {
+        return availableMemory;
     }
 
-    public void setAvailableCapacity(int availableCapacity) {
-        this.availableCapacity = availableCapacity;
+    public void setAvailableMemory(int availableMemory) {
+        this.availableMemory = availableMemory;
     }
 
-    public String getDeviceName() {
-        return deviceName;
-    }
-
-    public void setDeviceName(String deviceName) {
-        this.deviceName = deviceName;
+    public RAM(int totalCapacity) {
+        if (totalCapacity <= 0) {
+            this.totalCapacity = 64;
+        } else {
+            this.totalCapacity = totalCapacity;
+        }
+        this.usedMemory = 0;
     }
 
     public int getTotalCapacity() {
@@ -46,54 +50,44 @@ public class Storage {
         this.totalCapacity = totalCapacity;
     }
 
-    public int getUsedCapacity() {
-        return usedCapacity;
+    public int getUsedMemory() {
+        return usedMemory;
     }
 
-    public void setUsedCapacity(int usedCapacity) {
-        this.usedCapacity = usedCapacity;
+    public void setUsedMemory(int usedMemory) {
+        this.usedMemory = usedMemory;
     }
 
-    public void displaySpecs() {
-
-        System.out.println("Storage Specifiction");
-        System.out.println("Device Name :" + deviceName);
-        System.out.println("Total Capacity :" + totalCapacity);
-        System.out.println("Used Capacity :" + usedCapacity);
-        System.out.println("Available Capacity :" + getAvailableCapacity());
-
+    public void displayMemoryInfo() {
+        System.out.println("=======RAM Specifications=======");
+        System.out.println("Total Capacity :" + totalCapacity + "MB");
+        System.out.println("Total used Memory :" + usedMemory + "MB");
+        System.out.println("Memory Availabe :" + getAvailableMemory() + "MB");
     }
 
-    public boolean storeData(int amount) {
-
+    public boolean allocateMemory(int amount) {
         if (amount <= 0) {
-            System.out.println("[Storage]Error : data size must be positive!!");
+            System.out.println("[RAM]Error : can not allocate negative or zero memory!!!");
             return false;
         }
-        if (amount > getAvailableCapacity()) {
+        if (amount > getAvailableMemory()) {
 
-            System.out.println("[Storage]Erorr : not enough space!!");
+            System.out.println("[RAM]Error :no enough memory");
             return false;
         }
-        this.usedCapacity += amount;
-        System.out.println("Data has been Successfully Stored!!");
+        this.usedMemory += amount;
         return true;
     }
 
-    public boolean removeData(int amount) {
-
-        if (amount <= 0) {
-            System.out.println("[Storage]Error : data size must be positive!!");
+    public boolean releaseMemory(int amount) {
+        if (amount > usedMemory) {
+            System.out.println("memory used : " + usedMemory + "MB" + "can not release memory more than used!!");
             return false;
         }
-        if (amount > getAvailableCapacity()) {
 
-            System.out.println("[Storage]Erorr : can not remove more than used Capacity!!");
-            return false;
-        }
-        this.usedCapacity -= amount;
-        System.out.println("Data has been Successfully Removed!!");
+        this.usedMemory -= amount;
         return true;
+
     }
 
 }
