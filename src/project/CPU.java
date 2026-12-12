@@ -15,38 +15,43 @@ public class CPU {
     private int accumulator;
     private int programmCounter;
 
-    public CPU(String model, int numOfCores, double clockSpeed, int accumulator, int programmCounter) {
+    public CPU(String model, int numOfCores, double clockSpeed) {
         this.model = model;
         this.numOfCores = numOfCores;
         this.clockSpeed = clockSpeed;
-        this.accumulator = accumulator;
-        this.programmCounter = programmCounter;
+        this.accumulator = 0;
+        this.programmCounter = 0;
     }
 
     
     public String getModel() {
         return model;
     }
+    /*
 
     public void setModel(String model) {
         this.model = model;
     }
+    */
 
     public int getNumOfCores() {
         return numOfCores;
     }
 
+    /*
     public void setNumOfCores(int numOfCores) {
         this.numOfCores = numOfCores;
-    }
+    }*/
 
     public double getClockSpeed() {
         return clockSpeed;
     }
 
+    /*
     public void setClockSpeed(double clockSpeed) {
         this.clockSpeed = clockSpeed;
     }
+*/
 
     public int getAccumulator() {
         return accumulator;
@@ -79,3 +84,4 @@ public class CPU {
     }
     
 }
+
