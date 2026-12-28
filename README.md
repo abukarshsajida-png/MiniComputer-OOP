@@ -11,7 +11,7 @@ A simplified computer system simulator demonstrating core OOP concepts. The syst
 - **Storage:** Simulates data storage with capacity checks.
 
 ## UML Class Diagram
-![Phase 1 UML](UMLDiagram.png)
+![Phase 1 UML](UMLIDiagram.png)
 
 ## Key Features
 - Create a computer with custom CPU, RAM, and Storage.
