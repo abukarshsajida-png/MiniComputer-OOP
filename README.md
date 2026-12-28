@@ -11,7 +11,8 @@ A simplified computer system simulator demonstrating core OOP concepts. The syst
 - **Storage:** Simulates data storage with capacity checks.
 
 ## UML Class Diagram
-![Phase 1 UML](UMLIDiagram.png)(umlexception.png)
+![Phase 1 UML](UMLIDiagram.png)
+![Phase 1 UML](umlexception.png)
 
 
 ## Key Features
