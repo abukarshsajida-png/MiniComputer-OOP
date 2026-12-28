@@ -8,24 +8,32 @@ package project;
  *
  * @author hmyda
  */
-public class SSD extends Storage{
-    private String interfaceType;
+public class SSD extends Storage {
+    
+    private String interfaceType; 
 
     public SSD(String deviceName, int totalCapacity, String interfaceType) {
         super(deviceName, totalCapacity);
         this.interfaceType = interfaceType;
     }
 
+    
     @Override
-    public void read() {
-        System.out.println("Reading data from SSD...");
-        System.out.println("Access Speed: Very Fast");
+    public void readData(int amountInGB) {
+        System.out.println("[SSD] Reading " + amountInGB + " GB... (Speed: Very Fast ~500 MB/s via " + interfaceType + ")");
     }
 
     @Override
-    public void write() {
-        System.out.println("Writing data to SSD...");
-        System.out.println("Access Speed: Very Fast");
+    public void writeData(int amountInGB) {
+        System.out.println("[SSD] Writing " + amountInGB + " GB... (Speed: Very Fast ~500 MB/s via " + interfaceType + ")");
+    }
+
+    
+    @Override
+    public void displaySpecs() {
+        super.displaySpecs(); 
+        System.out.println("  Type: SSD");
+        System.out.println("  Interface: " + interfaceType);
     }
 
     public String getInterfaceType() {

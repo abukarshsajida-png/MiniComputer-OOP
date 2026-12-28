@@ -4,90 +4,92 @@
  */
 package project;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- *
  * @author admin
  */
-public class RAM {
+public abstract class Storage {
 
-    private int totalCapacity;
-    private int usedMemory;
-    private int availableMemory;
+    protected String deviceName;
+    protected int totalCapacity;
+    protected Map<Integer, Program> programs;
 
-    
-    public RAM(int totalCapacity, int usedMemory, int availableMemory) {
-        if (totalCapacity <= 0) {
-            this.totalCapacity = 64;
-        } else {
-            this.totalCapacity = totalCapacity;
-        }
-        this.usedMemory = 0;
-        this.availableMemory = totalCapacity;
-    }
-
-    public int getAvailableMemory() {
-        return availableMemory;
-    }
-
-    public void setAvailableMemory(int availableMemory) {
-        this.availableMemory = availableMemory;
-    }
-
-    public RAM(int totalCapacity) {
-        if (totalCapacity <= 0) {
-            this.totalCapacity = 64;
-        } else {
-            this.totalCapacity = totalCapacity;
-        }
-        this.usedMemory = 0;
-    }
-
-    public int getTotalCapacity() {
-        return totalCapacity;
-    }
-
-    public void setTotalCapacity(int totalCapacity) {
+    public Storage(String deviceName, int totalCapacity) {
+        this.deviceName = deviceName;
         this.totalCapacity = totalCapacity;
+        this.programs = new HashMap<>();
     }
 
-    public int getUsedMemory() {
-        return usedMemory;
+    // ===== Getters & Setters =====
+    public String getDeviceName() { return deviceName; }
+    public void setDeviceName(String deviceName) { this.deviceName = deviceName; }
+    public int getTotalCapacity() { return totalCapacity; }
+    public void setTotalCapacity(int totalCapacity) { this.totalCapacity = totalCapacity; }
+
+    public int getAvailableCapacity() {
+        return totalCapacity - programs.size();
     }
 
-    public void setUsedMemory(int usedMemory) {
-        this.usedMemory = usedMemory;
+    public int getUsedCapacity() {
+        return programs.size();
     }
 
-    public void displayMemoryInfo() {
-        System.out.println("=======RAM Specifications=======");
-        System.out.println("Total Capacity :" + totalCapacity + "MB");
-        System.out.println("Total used Memory :" + usedMemory + "MB");
-        System.out.println("Memory Availabe :" + getAvailableMemory() + "MB");
+    public void displaySpecs() {
+        System.out.println("Storage Specification");
+        System.out.println("Device Name: " + deviceName);
+        System.out.println("Total Capacity (Programs): " + totalCapacity);
+        System.out.println("Used Capacity (Programs): " + getUsedCapacity());
+        System.out.println("Available Capacity: " + getAvailableCapacity());
     }
 
-    public boolean allocateMemory(int amount) {
-        if (amount <= 0) {
-            System.out.println("[RAM]Error : can not allocate negative or zero memory!!!");
-            return false;
+    // ===== تخزين برنامج جديد =====
+    public void write(Program newProgram) throws StorageFullException {
+        if (newProgram == null) {
+            System.out.println("[Storage] Error: Program is null!");
+            return;
         }
-        if (amount > getAvailableMemory()) {
-
-            System.out.println("[RAM]Error :no enough memory");
-            return false;
+        if (programs.size() >= totalCapacity) {
+            throw new StorageFullException("Storage is full! Cannot store more programs.");
         }
-        this.usedMemory += amount;
-        return true;
+        if (programs.containsKey(newProgram.getId())) {
+            System.out.println("[Storage] Warning: Program with ID " + newProgram.getId() + " already exists. Overwriting...");
+        }
+        programs.put(newProgram.getId(), newProgram);
+        System.out.println("Program '" + newProgram.getName() + 
+                          "' (ID: " + newProgram.getId() + ") stored in " + deviceName);
     }
 
-    public boolean releaseMemory(int amount) {
-        if (amount > usedMemory) {
-            System.out.println("memory used : " + usedMemory + "MB" + "can not release memory more than used!!");
-            return false;
+    public Program read(int programId) {
+        Program program = programs.get(programId);
+        if (program == null) {
+            System.out.println("Program with ID " + programId + " not found in " + deviceName);
         }
-
-        this.usedMemory -= amount;
-        return true;
-
+        return program;
     }
 
+    public boolean deleteProgram(int programId) {
+        Program removed = programs.remove(programId);
+        if (removed != null) {
+            System.out.println("Program '" + removed.getName() + "' deleted from " + deviceName);
+            return true;
+        }
+        System.out.println("Program not found for deletion.");
+        return false;
+    }
+
+    public void displayStoredPrograms() {
+        System.out.println("\n--- Programs in " + deviceName + " ---");
+        if (programs.isEmpty()) {
+            System.out.println("  (No programs stored)");
+            return;
+        }
+        for (Program p : programs.values()) {
+            System.out.println("  " + p);
+        }
+    }
+
+    public abstract void readData(int amountInGB);
+    public abstract void writeData(int amountInGB);
 }
