@@ -12,6 +12,7 @@ A simplified computer system simulator demonstrating core OOP concepts. The syst
 
 ## UML Class Diagram
 ![Phase 1 UML](UMLIDiagram.png)
+(umlexception.png)
 
 ## Key Features
 - Create a computer with custom CPU, RAM, and Storage.
